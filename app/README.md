@@ -10,7 +10,7 @@ the graph.
 Requirements: GraphDB Desktop, Python 3 and Internet access (map tiles, Leaflet and Wikidata).
 
 1. Once: in GraphDB create the repository `barcelona-heat-relief` (ruleset without inference,
-   "Disable owl:sameAs" checked) and import these files of `HandsOn/Group08` into the default graph:
+   "Disable owl:sameAs" checked) and import these files of the repository root into the default graph:
    - `ontology/HeatRelief.ttl`
    - `rdf/areas-with-links.ttl`
    - `rdf/xarxa-refugis-climatics-with-links.ttl`

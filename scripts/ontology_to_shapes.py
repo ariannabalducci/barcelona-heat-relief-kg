@@ -10,7 +10,7 @@ reachable when we did this hands-on:
 
 No cardinalities are generated: they cannot be derived from domain/range.
 
-Usage: python scripts/ontology_to_shapes.py  (from HandsOn/Group08)
+Usage: python scripts/ontology_to_shapes.py  (from the repository root)
 """
 from pathlib import Path
 

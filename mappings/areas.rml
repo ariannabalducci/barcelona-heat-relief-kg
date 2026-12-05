@@ -7,7 +7,7 @@
 @base <https://w3id.org/barcelona-heat-relief/mappings/areas#> .
 
 # Neighbourhoods and districts of Barcelona.
-# Paths are relative to the HandsOn/Group08 directory, where Morph-KGC is run.
+# Paths are relative to the repository root, where Morph-KGC is run.
 #
 # The areas are taken from the climate shelters (D1) and the drinking fountains (D2). After the
 # OpenRefine cleaning (hands-on 3) both files use the official codes and names, and together with the

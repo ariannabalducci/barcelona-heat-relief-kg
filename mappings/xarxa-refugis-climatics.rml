@@ -9,7 +9,7 @@
 @base <https://w3id.org/barcelona-heat-relief/mappings/xarxa-refugis-climatics#> .
 
 # Climate shelters (D1, csv/xarxa-refugis-climatics-updated.csv) and their categories.
-# Paths are relative to the HandsOn/Group08 directory, where Morph-KGC is run.
+# Paths are relative to the repository root, where Morph-KGC is run.
 #
 # The logical sources are SQL views over the CSV file (rml:query, executed by Morph-KGC with DuckDB),
 # so that values that need more than one column can be built without leaving holes:

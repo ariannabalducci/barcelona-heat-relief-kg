@@ -1,64 +1,92 @@
-# Group 08 - Barcelona Heat Relief
+# Barcelona Heat Relief: a knowledge graph from open data
 
-Hands-on project - Open Data and Knowledge Graphs 2026-2027 (UPM, ETSI Informaticos)
+A knowledge graph and web application that bring together the public resources Barcelona offers against heat: the climate shelter network, public drinking fountains and street trees. Three open datasets are cleaned, described with an OWL ontology, transformed into RDF with RML mappings, linked to Wikidata, validated with SHACL and published as a SPARQL endpoint. A web application then lets users explore them on a map, browse a catalogue and compare neighbourhoods.
 
-## Members
+Team project (Group 08) for the course *Open Data and Knowledge Graphs* 2026–2027, Universidad Politécnica de Madrid (ETSI Informáticos). The project was developed in the [course repository](https://github.com/FacultadInformatica-LinkedData/Curso2026-2027-ODKG/tree/master/HandsOn/Group08). This repository holds the group folder only, with its commit history and the original authors.
 
-| Name | GitHub user |
-|------|-------------|
-| Bilal Soussane | sousbila |
-| Livia Scoppola | LiviaScoppola |
-| Arianna Balducci | ariannabalducci |
-| Valentin Blin | ValYu777 |
+## In numbers
 
-## Project summary
+| | |
+|---|---|
+| Triples | about 1.57 million |
+| Resources | 550 climate shelters, 1,760 fountains, 145,034 street trees, 288 species, 73 neighbourhoods, 10 districts |
+| Links to Wikidata | all neighbourhoods and districts; 203 species with `owl:sameAs` and 85 cultivars with `skos:broadMatch`; 235 shelters through the 213 facilities that host them |
+| Validation | SHACL shapes over the whole graph: 20 violations in the first run, conforms after the fixes |
 
-Knowledge graph and web application that bring together the public resources available in Barcelona to cope with heat: the climate shelter network, public drinking fountains and street trees. Users can explore them on a map, browse them in a catalogue with filters (category, species, neighbourhood, district) and compare neighbourhoods. Neighbourhoods and tree species are to be linked to Wikidata (data linking assignment).
+## Pipeline
+
+```
+Open Data BCN (3 CSV, CC BY 4.0)
+   │  OpenRefine: cleaning, with replayable JSON histories           openrefine/
+   ▼
+Cleaned CSV                                                           csv/*-updated.csv
+   │  RML mappings run with Morph-KGC, using the HeatRelief ontology  mappings/, ontology/
+   ▼
+RDF (Turtle)                                                          rdf/
+   │  Reconciliation with Wikidata, verified matches only             lodrefine/, rdf/*-with-links.ttl
+   │  SHACL validation with pySHACL                                   shacl/
+   ▼
+GraphDB SPARQL endpoint  ◄── Web application (map, catalogue,         app/
+                              neighbourhoods, queries) + Wikidata
+```
+
+## Design choices
+
+- **Ontology.** `ontology/HeatRelief.ttl` is a lightweight OWL 2 DL ontology. Its main class `UrbanElement` has three disjoint subclasses (`ClimateShelter`, `DrinkingFountain`, `StreetTree`), plus `Neighbourhood`, `District`, `TreeSpecies`, `ShelterCategory` and `Facility`. It reuses W3C Basic Geo for coordinates, and OWL and SKOS for links.
+- **URIs.** The ontology uses hash URIs. Resources use slash URIs under `https://w3id.org/barcelona-heat-relief/resource/{Class}/{id}`, with ids taken from the keys of the source data.
+- **A shelter is not its building.** A climate shelter is a service offered in a place. The shelter is therefore `hr:isHostedBy` a `Facility`, and only the facility is `owl:sameAs` its Wikidata item. One facility can host several shelters.
+- **Cultivars are not species.** Cultivars get `skos:broadMatch` to the species instead of `owl:sameAs`.
+- **The application reads only the SPARQL endpoint.** It never reads the CSV files. Images, descriptions and population come live from Wikidata, reached through the links in the graph.
 
 ## Repository contents
 
-- `csv/` - CSV files of the selected datasets: the original files and the cleaned files (`*-updated.csv`).
-- `requirements/datasetRequirements.html` - analysis of the selected datasets against requirements R1-R6.
-- `requirements/applicationRequirements.html` - requirements of the application, with user interface mock-ups.
-- `analysis.html` - analysis of the data, licence and resource naming strategy.
-- `ontology/` - ontology (`HeatRelief.ttl`) and sample instantiation (`HeatRelief-example.ttl`).
-- `openrefine/` - JSON histories of the OpenRefine operations that produce the `*-updated.csv` files.
-- `mappings/` - RML mappings and Morph-KGC configuration files.
-- `rdf/` - RDF data in Turtle and the verification queries (`queries.sparql`).
-- `scripts/` - helper scripts to convert, check and query the RDF.
-- `selfAssessmentHandsOn1.md` to `selfAssessmentHandsOn4.md` - self-assessment of each hands-on assignment.
+| Folder / file | Content |
+|---|---|
+| `requirements/` | Dataset and application requirements, with mock-ups |
+| `analysis.html` | Data analysis, licence and resource naming strategy |
+| `ontology/` | Ontology (`HeatRelief.ttl`) and sample instantiation |
+| `csv/`, `openrefine/` | Original and cleaned CSV, OpenRefine operation histories |
+| `mappings/` | RML mappings and Morph-KGC configurations |
+| `rdf/` | RDF in Turtle, with and without Wikidata links, and the verification queries |
+| `lodrefine/` | OpenRefine histories of the reconciliation with Wikidata |
+| `graphdb/` | SPARQL queries for the competency questions and their results in GraphDB |
+| `shacl/` | SHACL shapes and validation reports ([details](shacl/README.md)) |
+| `app/` | Web application ([how to run it](app/README.md)) |
+| `scripts/` | Python scripts to convert, check and query the RDF, and to generate and run the SHACL validation |
+| `selfAssessmentHandsOn*.md`, `HO_evaluation_1.md` | Course self-assessments and evaluation comments |
 
-## Data sources and attribution
+## Running it
 
-All datasets are published by the Ajuntament de Barcelona through Open Data BCN under the Creative Commons Attribution 4.0 International licence (https://creativecommons.org/licenses/by/4.0/).
-
-| Dataset | File in `csv/` | Source |
-|---------|----------------|--------|
-| Climate shelters network | `xarxa-refugis-climatics.csv` | https://opendata-ajuntament.barcelona.cat/data/ca/dataset/xarxa-refugis-climatics |
-| Drinking fountains (2026) | `fonts-beure-2026.csv` | https://opendata-ajuntament.barcelona.cat/data/en/dataset/fonts |
-| Street trees | `arbrat-viari.csv` | https://opendata-ajuntament.barcelona.cat/data/en/dataset/arbrat-viari |
-
-Changes made to the data:
-
-- `xarxa-refugis-climatics.csv`: the original file is encoded in UTF-16; it was converted to UTF-8 without any other change.
-- `fonts-beure-2026.csv` and `arbrat-viari.csv`: unchanged.
-- `*-updated.csv`: cleaned with OpenRefine in hands-on 3 (operations in `openrefine/`). They are the input of the RDF mappings.
-
-## Generating the RDF
-
-The RDF is generated from the `*-updated.csv` files with RML mappings and Morph-KGC. The commands are run from this directory, with Python and `pip install morph-kgc`.
+Generate the RDF (from this folder, `pip install morph-kgc`):
 
 ```
-python -m morph_kgc mappings/config-trees.ini
-python scripts/nt2ttl.py rdf/trees.nt rdf/trees.ttl
+python -m morph_kgc mappings/config.ini
+python scripts/nt2ttl.py rdf/graph.nt rdf/graph.ttl
 python scripts/check_rdf.py ontology/HeatRelief.ttl "rdf/*.ttl"
 python scripts/run_queries.py rdf/queries.sparql "rdf/*.ttl"
 ```
 
-- Morph-KGC does not write Turtle, so `scripts/nt2ttl.py` converts its N-Triples output to Turtle. Morph-KGC appends to its output file, so delete the `.nt` file before running it again. The `.nt` files are not kept in the repository.
-- `mappings/config.ini` applies the four mappings (shelters, fountains, areas and trees) and writes the whole graph to `rdf/graph.nt`. To check that the Turtle files in `rdf/` contain exactly those triples, run:
+Morph-KGC writes N-Triples and appends to its output file, so delete the `.nt` file before running it again. The configuration files for each dataset are in `mappings/`.
 
-```
-python -m morph_kgc mappings/config.ini
-python scripts/check_rdf.py ontology/HeatRelief.ttl "rdf/*.ttl" --compare rdf/graph.nt
-```
+To validate the graph (`pip install pyshacl`), run `python scripts/validate_shacl.py`. To run the application, load the ontology and the `rdf/*-with-links.ttl` files into GraphDB, then run `python app/serve.py` (see [app/README.md](app/README.md)).
+
+## Team
+
+| Member | GitHub | Main contributions |
+|---|---|---|
+| Arianna Balducci | [ariannabalducci](https://github.com/ariannabalducci) | Ontology and sample instantiation; RML mappings and RDF for shelters, fountains and areas; linking of shelters to Wikidata facilities; SHACL validation; web application |
+| Bilal Soussane | [sousbila](https://github.com/sousbila) | Group coordination and repository; data analysis; street tree mappings; linking of neighbourhoods and districts; readable URIs after the evaluation |
+| Livia Scoppola | [LiviaScoppola](https://github.com/LiviaScoppola) | Requirements; data analysis; cleaning of the shelter and fountain datasets |
+| Valentin Blin | [ValYu777](https://github.com/ValYu777) | Application requirements; naming strategy; cleaning of the tree dataset; linking of tree species; GraphDB publication and competency queries |
+
+## Data sources and attribution
+
+All datasets are published by the Ajuntament de Barcelona through Open Data BCN under the [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) licence:
+
+| Dataset | File in `csv/` | Source |
+|---|---|---|
+| Climate shelters network | `xarxa-refugis-climatics.csv` | https://opendata-ajuntament.barcelona.cat/data/ca/dataset/xarxa-refugis-climatics |
+| Drinking fountains (2026) | `fonts-beure-2026.csv` | https://opendata-ajuntament.barcelona.cat/data/en/dataset/fonts |
+| Street trees | `arbrat-viari.csv` | https://opendata-ajuntament.barcelona.cat/data/en/dataset/arbrat-viari |
+
+The shelter file was converted from UTF-16 to UTF-8 and otherwise left unchanged. The `*-updated.csv` files are the cleaned versions. Wikidata content is CC0. Map tiles © OpenStreetMap contributors.

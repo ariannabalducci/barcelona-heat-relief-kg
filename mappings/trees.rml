@@ -9,7 +9,7 @@
 @base <https://w3id.org/barcelona-heat-relief/mappings/trees#> .
 
 # Street trees (D3, csv/arbrat-viari-updated.csv) and their species.
-# Paths are relative to the HandsOn/Group08 directory, where Morph-KGC is run.
+# Paths are relative to the repository root, where Morph-KGC is run.
 #
 # The logical source of the trees is a SQL view over the CSV file (rml:query, executed by Morph-KGC with DuckDB):
 #   - the placeholder street numbers 0 and 9999 at the end of adreca (", 0" and ", 9999") are removed,

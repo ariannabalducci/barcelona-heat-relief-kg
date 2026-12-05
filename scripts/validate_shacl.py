@@ -4,7 +4,7 @@ The data graph is the ontology plus the four -with-links RDF files (the
 graph published in GraphDB). The validation report is written to
 shacl/report.ttl and a summary of the violations is printed.
 
-Usage: python scripts/validate_shacl.py  (from HandsOn/Group08)
+Usage: python scripts/validate_shacl.py  (from the repository root)
 """
 import time
 from collections import Counter

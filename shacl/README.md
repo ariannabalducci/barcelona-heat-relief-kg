@@ -29,7 +29,7 @@ Because of the tree fix, CQ5 changes for Sant Martí (5,120 → 5,121 trees): `g
 
 ## How to run
 
-From `HandsOn/Group08` (`pip install pyshacl`):
+From the repository root (`pip install pyshacl`):
 
 ```
 python scripts/ontology_to_shapes.py   # first shapes from the ontology
