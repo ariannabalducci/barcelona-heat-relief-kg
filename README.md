@@ -1,4 +1,22 @@
-# Barcelona Heat Relief: a knowledge graph from open data
+<p align="center">
+  <img src="docs/logo.svg" alt="Barcelona Heat Relief logo" width="96" height="96">
+</p>
+
+<h1 align="center">Barcelona Heat Relief</h1>
+
+<p align="center">
+  <strong>A knowledge graph from open data, linked to Wikidata, to find where to cool down in Barcelona</strong>
+</p>
+
+<p align="center">
+  <img alt="RDF" src="https://img.shields.io/badge/RDF-OWL%202-eb6834">
+  <img alt="SPARQL" src="https://img.shields.io/badge/SPARQL-GraphDB-2a78d6">
+  <img alt="RML" src="https://img.shields.io/badge/RML-Morph--KGC-1baf7a">
+  <img alt="SHACL" src="https://img.shields.io/badge/SHACL-conforms-555555">
+  <img alt="Data licence" src="https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey">
+</p>
+
+---
 
 A knowledge graph and web application that bring together the public resources Barcelona offers against heat: the climate shelter network, public drinking fountains and street trees. Three open datasets are cleaned, described with an OWL ontology, transformed into RDF with RML mappings, linked to Wikidata, validated with SHACL and published as a SPARQL endpoint. A web application then lets users explore them on a map, browse a catalogue and compare neighbourhoods.
 
@@ -74,8 +92,8 @@ To validate the graph (`pip install pyshacl`), run `python scripts/validate_shac
 
 | Member | GitHub | Main contributions |
 |---|---|---|
-| Arianna Balducci | [ariannabalducci](https://github.com/ariannabalducci) | Ontology and sample instantiation; RML mappings and RDF for shelters, fountains and areas; linking of shelters to Wikidata facilities; SHACL validation; web application |
-| Bilal Soussane | [sousbila](https://github.com/sousbila) | Group coordination and repository; data analysis; street tree mappings; linking of neighbourhoods and districts; readable URIs after the evaluation |
+| Arianna Balducci | [ariannabalducci](https://github.com/ariannabalducci) | Ontology and sample instantiation; RML mappings and RDF for shelters, fountains and areas; linking of shelters to Wikidata facilities; SHACL validation; web application (with Bilal) |
+| Bilal Soussane | [sousbila](https://github.com/sousbila) | Group coordination and repository; data analysis; street tree mappings; linking of neighbourhoods and districts; readable URIs after the evaluation; web application (with Arianna) |
 | Livia Scoppola | [LiviaScoppola](https://github.com/LiviaScoppola) | Requirements; data analysis; cleaning of the shelter and fountain datasets |
 | Valentin Blin | [ValYu777](https://github.com/ValYu777) | Application requirements; naming strategy; cleaning of the tree dataset; linking of tree species; GraphDB publication and competency queries |
 
